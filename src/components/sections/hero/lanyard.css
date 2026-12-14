@@ -1,0 +1,204 @@
+/*
+ * Lanyard composition. Everything is sized in `em` so the whole badge
+ * scales from a single font-size per breakpoint.
+ */
+.lanyard {
+  --card-w: 19em;
+  --strap-h: 26.25em;
+  font-size: 12.5px;
+  width: calc(var(--card-w) + 1.5em);
+  margin: 0;
+  pointer-events: none; /* only the badge itself is interactive */
+}
+
+@media (min-width: 40rem) {
+  .lanyard {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .lanyard {
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .lanyard {
+    font-size: 15.5px;
+  }
+}
+
+/* Short laptop screens: keep the whole badge above the fold */
+@media (min-width: 64rem) and (max-height: 820px) {
+  .lanyard {
+    font-size: 13.5px;
+  }
+}
+
+.lanyard-swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation:
+    lanyard-drop 1.7s var(--ease-out-expo) 0.15s both,
+    lanyard-swing 7s var(--ease-in-out-soft) 1.85s infinite;
+}
+
+.lanyard-straps {
+  display: block;
+  width: 12.5em;
+  height: var(--strap-h);
+  margin-top: calc(var(--strap-h) * -0.5);
+  overflow: visible;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+}
+
+.lanyard-clip {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 3.75em;
+  height: 5.25em;
+  margin-top: -0.35em;
+  margin-bottom: -2.4em;
+  filter: drop-shadow(0 2px 2px rgb(7 20 17 / 0.3));
+}
+
+/* ---------- Badge ---------- */
+
+.badge-tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 30%;
+  --glare-y: 20%;
+  position: relative;
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  transform: perspective(70em) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.9s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.badge-tilt[data-tilting] {
+  transition-duration: 0.2s;
+}
+
+.badge-holder {
+  position: relative;
+  width: calc(var(--card-w) + 1.5em);
+  padding: 2.6em 0.75em 0.75em;
+  border-radius: 1.1em;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22) 45%, rgb(255 255 255 / 0.4));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.85),
+    inset 0 0 0 2px rgb(22 58 49 / 0.08),
+    0 1px 1px rgb(7 20 17 / 0.08),
+    0 18px 30px -12px rgb(7 20 17 / 0.35),
+    0 50px 80px -30px rgb(7 20 17 / 0.45);
+}
+
+/* Punched slot the clip hooks through */
+.badge-slot {
+  position: absolute;
+  top: 0.95em;
+  left: 50%;
+  width: 3.4em;
+  height: 0.75em;
+  transform: translateX(-50%);
+  border-radius: 1em;
+  background: var(--color-bone-200);
+  box-shadow: inset 0 1px 2px rgb(7 20 17 / 0.35);
+}
+
+.badge-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.55em;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgb(255 91 31 / 0.07), transparent 60%),
+    var(--color-bone-50);
+  box-shadow: 0 1px 0 rgb(7 20 17 / 0.06);
+}
+
+/* Registration marks over the photo */
+.badge-photo-marks {
+  position: absolute;
+  inset: 0.6em;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-bone-50), var(--color-bone-50)) 0 0 / 0.9em 1px no-repeat,
+    linear-gradient(var(--color-bone-50), var(--color-bone-50)) 0 0 / 1px 0.9em no-repeat,
+    linear-gradient(var(--color-bone-50), var(--color-bone-50)) 100% 100% / 0.9em 1px no-repeat,
+    linear-gradient(var(--color-bone-50), var(--color-bone-50)) 100% 100% / 1px 0.9em no-repeat;
+  opacity: 0.85;
+}
+
+/* Holographic security sticker */
+.badge-holo {
+  display: grid;
+  place-items: center;
+  width: 3.2em;
+  height: 3.2em;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: rgb(12 19 17 / 0.75);
+  background:
+    radial-gradient(circle at var(--glare-x) var(--glare-y), rgb(255 255 255 / 0.9), transparent 45%),
+    conic-gradient(from 90deg, #ffd6c2, #c8f2e0, #d9d2ff, #fff0b8, #ffc9dd, #ffd6c2);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(7 20 17 / 0.2);
+}
+
+/* Specular highlight on the vinyl sleeve */
+.badge-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--glare-x) var(--glare-y), rgb(255 255 255 / 0.5), transparent 40%),
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.28) 42%, transparent 52%);
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+@keyframes lanyard-drop {
+  0% {
+    transform: translate3d(0, -55%, 0) rotate(-5deg);
+  }
+  55% {
+    transform: translate3d(0, 1.5%, 0) rotate(2.2deg);
+  }
+  78% {
+    transform: translate3d(0, -0.6%, 0) rotate(-1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes lanyard-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(0.9deg);
+  }
+  75% {
+    transform: rotate(-0.9deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-swing {
+    animation: none;
+  }
+
+  .badge-tilt {
+    transform: none;
+  }
+}
