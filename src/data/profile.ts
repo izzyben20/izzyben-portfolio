@@ -8,10 +8,10 @@ export const profile: Profile = {
   coordinates: '6.5244° N, 3.3792° E',
   timeZone: 'Africa/Lagos',
   email: 'isaacoyedele2@gmail.com',
-  website: 'https://isaacoyedele.dev',
+  website: 'https://isaacoyedele.pages.dev',
   cv: {
-    href: '/cv/Isaac-Oyedele-CV.pdf',
-    fileName: 'Isaac-Oyedele-CV.pdf',
+    href: '/cv/Oyedele-Isaac-CV.pdf',
+    fileName: 'Oyedele-Isaac-CV.pdf',
   },
   currentRoleStart: '2022-12',
   currentFocus: 'Building Rova AI at Scandium Systems',
@@ -25,7 +25,6 @@ export const navItems: NavItem[] = [
   { id: 'contact', label: 'Contact', index: '05' },
 ]
 
-/** Figures taken directly from the CV — nothing estimated or inflated. */
 export const highlights: Highlight[] = [
   {
     value: '03',
@@ -49,7 +48,6 @@ export const highlights: Highlight[] = [
   },
 ]
 
-/** How Isaac works, distilled from the "Delivery and Collaboration" section of the CV. */
 export const principles: Principle[] = [
   {
     title: 'Own the hard integration',

@@ -45,7 +45,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col-reverse gap-6 border-t border-bone-100/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.72rem] tracking-wide text-pine-300">
-            © {year} {profile.name}. Set in Fraunces &amp; Geist. Built with React, TypeScript &amp; Tailwind CSS.
+            © {year} {profile.name}. All rights reserved.
           </p>
           <a
             href="#top"
